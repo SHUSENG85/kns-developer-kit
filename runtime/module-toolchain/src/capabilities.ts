@@ -38,7 +38,14 @@ export function resolveDependency(
   return { id: requirement.id, state, version: compatible && provider ? provider.version : null };
 }
 
+// `service:<moduleId>` names a verified service caller on a service-only route. It is reserved:
+// never a grantable module permission (any contract version), so Core grants cannot reach it.
+const SERVICE_PERMISSION = /^service:[a-z][a-z0-9-]{1,39}$/;
+
 export function validateCapabilityDeclarations(manifest: ModuleManifest) {
+  // Every contract version: a grantable module permission never uses the reserved namespace.
+  if (manifest.permissions.some((p) => p.startsWith('service:')))
+    throw new Error('Module permissions use the reserved service: namespace');
   if (manifest.requiredPlatformContract !== '2') return;
   const ids = new Set<string>();
   for (const capability of manifest.providesCapabilities) {
@@ -48,7 +55,11 @@ export function validateCapabilityDeclarations(manifest: ModuleManifest) {
       throw new Error(`Capability ${capability.id} declares an unowned domain`);
     if (!capability.contractReference.startsWith(`${manifest.apiBasePath}/`))
       throw new Error(`Capability ${capability.id} has an external contract reference`);
-    if (capability.permissions.some((p) => !manifest.permissions.includes(p)))
+    if (
+      capability.permissions.some(
+        (p) => !manifest.permissions.includes(p) && !SERVICE_PERMISSION.test(p),
+      )
+    )
       throw new Error(`Capability ${capability.id} declares an unknown permission`);
     if (capability.relatedEvents.some((e) => !manifest.eventsProduced.includes(e)))
       throw new Error(`Capability ${capability.id} declares an unknown event`);
