@@ -22,8 +22,8 @@ test('public release distinguishes v5 direction from v4.1 technical compatibilit
   const pack = await read('KNS-MODULE-DEVELOPER-PACK.md');
   const readme = await read('README.md');
   assert.ok(
-    /1\. KNS One Master Blueprint v5\.0 for approved architecture direction;/.test(guide),
-    'module guide must identify Owner-approved v5.0 direction',
+    /1\. KNS One Master Blueprint v5\.2 for approved architecture direction;/.test(guide),
+    'module guide must identify Owner-approved v5.2 direction',
   );
   assert.ok(
     /v4\.2 and v4\.3 are preserved historical successor\/adoption records and do not override the v5 direction or unresolved v4\.1 implementation contracts/.test(
@@ -35,7 +35,7 @@ test('public release distinguishes v5 direction from v4.1 technical compatibilit
     /Governing blueprint:\*\* KNS Master Architecture Blueprint v4\.1/.test(pack),
     'Developer Pack must identify governing v4.1',
   );
-  assert.ok(/1\. `platform\/docs\/blueprint\/v4\.1-master-blueprint\.md`;/.test(pack));
+  assert.ok(/1\. `platform\/docs\/blueprint\/v5\.2-master-blueprint\.md`;/.test(pack));
   assert.ok(readme.includes(`Developer Kit v${version} `));
   const packageSpec = await read('docs/kns-module-package-v1.md');
   assert.ok(

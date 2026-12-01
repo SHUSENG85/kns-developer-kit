@@ -7,7 +7,7 @@ rolling back and handing off an independently developed KNS module.
 
 It does not replace higher architecture authority. When rules conflict, use this order:
 
-1. KNS One Master Blueprint v5.0 for approved architecture direction;
+1. KNS One Master Blueprint v5.2 for approved architecture direction;
 2. v4.1 and current architecture documentation for unresolved implementation contracts;
 3. this module guide;
 4. module-specific approved design documents.
@@ -26,6 +26,8 @@ contracts, unproven data, ambiguity or conflict; never infer availability from a
 The private Data Capability Readiness Registry supports owner diagnosis and planning; it is not
 a runtime consumer API. Public contract availability proves distribution, not production
 deployment, populated canonical data or runtime permission grants.
+
+For the Owner-approved **review/release operating workflow** (2026-10-14), use the private records `platform/docs/handoff/LOCAL-FIRST-REVIEW-AND-ROLLBACK.md` and `platform/docs/decisions/OWNER-2026-10-14-LOCAL-FIRST-REVIEW-ROLLBACK.md` (not distributed in the public kit). This supersedes blanket/full-suite and hosted-CI acceptance steps in older work orders **only for process**, not approved security/data/API contracts.
 
 A KNS module is accepted only when it has a clear boundary, declared ownership, tested contracts,
 versioned artifacts, health checks, rollback, production evidence and a clean handoff.
@@ -90,7 +92,7 @@ Bounded Source Implementation Issue
         ↓
 Independent Branch Development
         ↓
-Focused + Full Verification
+Risk-tiered Local Verification
         ↓
 Implementation PR Review
         ↓
@@ -826,50 +828,29 @@ Module-specific design adds further focused tests.
 
 ---
 
-# 18. Full source verification gate
+# 18. Risk-tiered local source verification gate
 
-From `platform/`:
+Follow the private Owner decision `OWNER-2026-10-14-LOCAL-FIRST-REVIEW-ROLLBACK` and its operational checklist `LOCAL-FIRST-REVIEW-AND-ROLLBACK.md` (not distributed in the public kit). **GitHub Actions is not the Owner's acceptance gate**; do not call it PASS when disabled or billing-blocked. Repository-enforced checks are not silently bypassed; an enforced blocker must be resolved through separately authorized governance/configuration.
+
+- **L0 docs only:** `git diff --check` and link/decision consistency. L0 static UI/style also requires the affected app build or equivalent direct smoke; no unrelated suites or independent reviewer.
+- **L1 ordinary business code:** changed-behavior focused tests; affected type/check and build; real disposable integration only if the changed path crosses API/DB/service boundaries; one bounded AI review. Do not run unrelated platform/root suites by default.
+- **L2 security/identity/RBAC/canonical Master/Exam-sensitive data or migrations:** focused positive and negative/fail-closed regressions, applicable real disposable integration and API/capability checks, affected check/build, one independent AI security review, plus applicable platform/root suites **once at the final source SHA** where the broad dependency or security boundary warrants them. Preserve any stronger approved contract-specific gate. No mandatory human sign-off, but `HUMAN REVIEW: WAIVED BY OWNER POLICY` must not be mislabeled as human PASS.
+
+For example, from `platform/`, choose **only the applicable** commands:
 
 ```bash
-npm ci --ignore-scripts
+node --import tsx --test tests/<focused-file>.test.ts
 npm run check
-npm run openapi
-git diff -- docs/api
-npm test
-npm run test:integration
-npm run build
+npm run openapi             # only when source API/manifest changes
+npm run developer-kit:check # when catalog/capabilities may change
+npm run test:integration    # where service/auth/SQL/storage boundary changes
+npm test                    # L2 broader coupling; final SHA only
+npm run build               # affected platform app/package
 ```
 
-Run the focused module tests explicitly as well.
+At root run `npm test`, `npm run server:test` and `npm run build` **only where the scope/tier requires corresponding integration**; no mandatory root-wide run for every docs/UI/business slice. Always run `git diff --check`, inspect the changed-file inventory and record exact SHA/commands/results. Generated OpenAPI artifacts must be genuine and checked for drift; migrations must be immutable/additive.
 
-From repository root:
-
-```bash
-npm ci
-npm test
-npm run server:test
-npm run build
-git diff --check
-git status --short
-git rev-parse HEAD
-```
-
-Requirements:
-
-- focused tests pass;
-- platform tests pass;
-- integration passes;
-- root tests pass;
-- server tests pass;
-- type/boundary check passes;
-- builds pass;
-- generated API diff is expected only;
-- applied migrations unchanged;
-- working tree clean.
-
-Never claim a command that was not actually run.
-
-Record preliminary failures and fixes honestly.
+Never claim an unrun command as PASS; report all FAIL/SKIP/NOT RUN. Run broad suites again only for a concrete failure or an ensuing code change that materially affects them. Documentation-only follow-ups do not reset successful code-test evidence.
 
 ---
 
@@ -888,7 +869,7 @@ PR description must include:
 - capability changes;
 - migration changes;
 - focused test counts;
-- full test counts;
+- risk-tier-appropriate check counts and explicit NOT RUN items;
 - build/check results;
 - generated API diff result;
 - preliminary failures and fixes;
@@ -896,7 +877,7 @@ PR description must include:
 - `MERGED: NO`;
 - `DEPLOYED: NO`.
 
-Independent review checks:
+Risk-tiered AI review (L1 scoped; L2 independent) checks:
 
 - no cross-domain SQL;
 - no Master duplication;
@@ -910,7 +891,7 @@ Independent review checks:
 
 Do not deploy from an implementation PR.
 
-After review, merge normally.
+After risk-appropriate review and a separate explicit Owner merge authorization, merge under the active repository's legitimate technical gates. Never fake or override an enforced check.
 
 Then:
 
@@ -1376,15 +1357,13 @@ A source implementation is complete only when all applicable boxes are satisfied
 - [ ] API/schema/UI design approved;
 - [ ] edge cases documented;
 - [ ] manifest valid;
-- [ ] focused tests pass;
-- [ ] `npm run check` passes;
-- [ ] `npm run openapi` generated, not hand edited;
-- [ ] platform tests pass;
-- [ ] integration passes;
-- [ ] platform build passes;
-- [ ] root tests pass;
-- [ ] server tests pass;
-- [ ] root build passes;
+- [ ] L0/L1/L2 risk tier documented, with relevant focused tests passing when code changed;
+- [ ] applicable affected type/check, integration and build pass (report non-applicable or NOT RUN honestly);
+- [ ] broad platform/root/server suites pass when required by L2 or contract-specific gate at final SHA;
+- [ ] changed OpenAPI/catalog generated, not hand edited; no unexpected contract drift;
+- [ ] L1 bounded AI review / L2 independent AI security review is recorded, if applicable;
+- [ ] release rollback compatibility and known-good artifact target defined before any production work;
+- [ ] GitHub Actions is not used as an Owner acceptance gate; technical enforcement is not bypassed;
 - [ ] `git diff --check` passes;
 - [ ] applied migrations unchanged;
 - [ ] working tree clean;
