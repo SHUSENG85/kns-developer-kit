@@ -114,7 +114,7 @@
                             },
                             "sourceVersionLabel": {
                               "minLength": 1,
-                              "maxLength": 40,
+                              "maxLength": 120,
                               "type": "string"
                             },
                             "effectiveFrom": {
@@ -187,7 +187,7 @@
                                 },
                                 "sourceVersionLabel": {
                                   "minLength": 1,
-                                  "maxLength": 40,
+                                  "maxLength": 120,
                                   "type": "string"
                                 },
                                 "effectiveFrom": {
@@ -348,7 +348,7 @@
                             },
                             "sourceVersionLabel": {
                               "minLength": 1,
-                              "maxLength": 40,
+                              "maxLength": 120,
                               "type": "string"
                             },
                             "effectiveFrom": {
@@ -421,7 +421,7 @@
                                 },
                                 "sourceVersionLabel": {
                                   "minLength": 1,
-                                  "maxLength": 40,
+                                  "maxLength": 120,
                                   "type": "string"
                                 },
                                 "effectiveFrom": {
@@ -979,7 +979,7 @@
                             },
                             "sourceVersionLabel": {
                               "minLength": 1,
-                              "maxLength": 40,
+                              "maxLength": 120,
                               "type": "string"
                             },
                             "effectiveFrom": {
@@ -1052,7 +1052,7 @@
                                 },
                                 "sourceVersionLabel": {
                                   "minLength": 1,
-                                  "maxLength": 40,
+                                  "maxLength": 120,
                                   "type": "string"
                                 },
                                 "effectiveFrom": {
@@ -1213,7 +1213,7 @@
                             },
                             "sourceVersionLabel": {
                               "minLength": 1,
-                              "maxLength": 40,
+                              "maxLength": 120,
                               "type": "string"
                             },
                             "effectiveFrom": {
@@ -1286,7 +1286,7 @@
                                 },
                                 "sourceVersionLabel": {
                                   "minLength": 1,
-                                  "maxLength": 40,
+                                  "maxLength": 120,
                                   "type": "string"
                                 },
                                 "effectiveFrom": {
@@ -1832,7 +1832,7 @@
                           },
                           "sourceVersionLabel": {
                             "minLength": 1,
-                            "maxLength": 40,
+                            "maxLength": 120,
                             "type": "string"
                           },
                           "effectiveFrom": {
@@ -1932,7 +1932,7 @@
                           },
                           "sourceVersionLabel": {
                             "minLength": 1,
-                            "maxLength": 40,
+                            "maxLength": 120,
                             "type": "string"
                           },
                           "effectiveFrom": {

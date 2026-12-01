@@ -17,6 +17,18 @@
       ]
     },
     {
+      "id": "master.class-subject-offerings",
+      "version": "1.0.0",
+      "ownerDomain": "academic",
+      "description": "Current canonical class-subject pairs with snapshot proof and annual catalogue exceptions",
+      "sensitivity": "SENSITIVE",
+      "contractReference": "/api/v1/master/academic/years/{yearId}/class-subject-offerings",
+      "permissions": [
+        "academic.read"
+      ],
+      "relatedEvents": []
+    },
+    {
       "id": "master.class-teacher-assignments",
       "version": "1.2.0",
       "ownerDomain": "academic",
@@ -55,6 +67,18 @@
       "relatedEvents": []
     },
     {
+      "id": "master.exam-school-presentation-proof",
+      "version": "1.0.0",
+      "ownerDomain": "school",
+      "description": "Exam-only immutable school presentation observations with monotonic BEFORE/AFTER epoch proof",
+      "sensitivity": "INTERNAL",
+      "contractReference": "/api/v1/master/service/exam-school-presentation/attest-before",
+      "permissions": [
+        "service:exam"
+      ],
+      "relatedEvents": []
+    },
+    {
       "id": "master.organisation-units",
       "version": "1.0.0",
       "ownerDomain": "organisation",
@@ -77,6 +101,18 @@
       "contractReference": "/api/v1/master/students/{pupilId}/enrolments/{yearId}/current",
       "permissions": [
         "students.directory.read"
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "master.pupil-subjects",
+      "version": "1.0.0",
+      "ownerDomain": "academic",
+      "description": "Pupil-level subjects (for example BC): dated pupil registrations and subject teachers",
+      "sensitivity": "SENSITIVE",
+      "contractReference": "/api/v1/master/academic/pupil-subjects:resolve",
+      "permissions": [
+        "academic.read"
       ],
       "relatedEvents": []
     },
@@ -170,6 +206,18 @@
       "relatedEvents": [
         "master.organisation.membership.changed.v1"
       ]
+    },
+    {
+      "id": "media.exam-report-logo",
+      "version": "1.0.0",
+      "ownerDomain": "media",
+      "description": "Purpose-bound immutable DISPLAY logo proof for 2026 Exam Report Cards",
+      "sensitivity": "INTERNAL",
+      "contractReference": "/api/v1/media/service/exam-report-logos/{assetId}/variants/{variant}/attestation",
+      "permissions": [
+        "service:exam"
+      ],
+      "relatedEvents": []
     },
     {
       "id": "media.image-assets",
