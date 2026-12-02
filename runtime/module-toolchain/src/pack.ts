@@ -45,6 +45,9 @@ export function manifestBytes(manifest: KnsmodPackageManifest) {
   return Buffer.from(JSON.stringify(ordered, null, 2) + '\n', 'utf8');
 }
 
+/** Largest package KNS Module Manager accepts (Core MODULE_UPLOAD_LIMIT_MB default, 256 MiB). */
+export const KNSMOD_MAX_UPLOAD_BYTES = 256 * 1024 * 1024;
+
 /**
  * Build a signed, deterministic .knsmod from a release directory. The same release inputs and key
  * produce byte-identical packages (Ed25519 signatures are deterministic; no timestamps are stored).
@@ -117,6 +120,12 @@ export async function packModule(options: {
     },
     filename: packageFileName(manifest.moduleId, manifest.moduleVersion),
   });
+  if (archive.length > KNSMOD_MAX_UPLOAD_BYTES)
+    throw new Error(
+      `package is ${Math.ceil(archive.length / 1048576)} MiB; KNS Module Manager accepts at most ` +
+        `${KNSMOD_MAX_UPLOAD_BYTES / 1048576} MiB. Bundle the API into one file and add nothing ` +
+        'to the image beyond the pinned base image.',
+    );
   if (report.status !== 'PACKAGE_VERIFIED') {
     const failed = report.stages
       .filter((s) => s.status === 'FAIL')

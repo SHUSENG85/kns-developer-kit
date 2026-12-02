@@ -198,6 +198,18 @@ must enforce actor/resource authority.
 A module package may declare/request permissions. Installation or registration must not silently
 grant those permissions to roles or users.
 
+**One standing role rule applies when the school enables a module:** every declared permission
+ending in `.read` is given to every Teacher, and therefore to School Admins and Platform Admins too.
+Every other declared permission is held by Platform Admins, and by other people only through an
+explicit per-person grant. So:
+
+- never end an admin-only or sensitive permission in `.read`; name it, for example,
+  `<module-id>.forms.review`;
+- a non-read action that every Teacher should perform needs a Core role mapping, which a package
+  cannot add. Request it in the handoff as an Owner decision.
+
+The public `AGENTS.md` gives these rules as a checklist for coding agents.
+
 ## 8. Database and migration rule
 
 Module-owned durable data belongs to the module's approved schema/ownership boundary.

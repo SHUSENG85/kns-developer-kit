@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { chmod, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { chmod, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import {
   generatePublisherKey,
@@ -42,7 +42,8 @@ if(command==='keygen'){
     input,outputDir:flag('out')??'.',
     privateKeyPem:await readFile(keyPath,'utf8'),privateKeyPath:keyPath,keyId
   });
-  console.log(`${basename(result.file)}\nSHA-256 ${result.sha256}\n${result.report.status}`);
+  const megabytes=((await stat(result.file)).size/1e6).toFixed(1);
+  console.log(`${basename(result.file)}\nSHA-256 ${result.sha256}\n${result.report.status}\nSize ${megabytes} MB`);
 }else if(command==='verify'){
   const file=args[1], trustPath=flag('trust');
   if(!file||!trustPath)
