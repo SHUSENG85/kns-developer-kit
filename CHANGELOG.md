@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.6.0
+
+Phone reminders for modules (Owner 2026-12-02).
+
+- `AGENTS.md` §5a: a module may send a teacher a phone notification, the same push KNS uses for its
+  attendance reminder, once a Platform Admin switches the module on. Covers who to remind (Core
+  account id from `master.staff-directory`), the module's own timer, limits (200 per day per module,
+  10 per person), the tag prefix,
+  `path` rule and the replies (403 until switched on, 429 over the limit). No email, SMS or
+  WhatsApp.
+- Server Kit: `phoneReminders()`, one bounded call that obtains the module's service identity and
+  sends the reminder. General service assertions stay internal.
+- Developer Pack §8: modules also receive `MASTER_URL` and `PUBLISHING_URL`.
+
 ## 1.5.0
 
 Clear build rules for coding agents.

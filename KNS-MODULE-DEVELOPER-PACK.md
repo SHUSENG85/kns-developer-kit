@@ -247,7 +247,8 @@ health check reports the new version.
 The container environment is exactly: `PORT`, `HOST`, `NODE_ENV`, `KNS_MODULE_ID`, `KNS_RELEASE`,
 `DATABASE_URL` and `<ID>_SERVICE_TOKEN` (both generated per module; `<ID>` is the module ID
 upper-cased with `-` replaced by `_`, so `hello` receives `HELLO_SERVICE_TOKEN`), plus
-operator-supplied module settings such as `IDENTITY_URL` (the Core identity base URL). Do not read a
+operator-supplied module settings: `IDENTITY_URL` (the Core identity base URL), `MASTER_URL` (Master
+Data) and `PUBLISHING_URL` (Publishing, for phone reminders; see `AGENTS.md` §5a). Do not read a
 generic `SERVICE_TOKEN` and do not rely on any other variable. The health version must be the version
 packaged in `module.json`. A module that owns no schema (`ownedSchemas: []`) still receives
 `DATABASE_URL` and should ignore it.
