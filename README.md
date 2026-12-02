@@ -4,9 +4,10 @@ Official public developer entrypoint for building independently deployable modul
 
 ## Status
 
-**Developer Kit v1.4.0 — THIRD-PARTY READY**
+**Developer Kit v1.5.0 — THIRD-PARTY READY**
 
-Blueprint v4.1 governs the published module guidance; v4.2 and v4.3 are preserved historical
+The published module guidance follows the Owner-approved KNS One Master Blueprint v5.2 direction,
+with v4.1 kept for unresolved technical contracts; v4.2 and v4.3 are preserved historical
 records. The kit includes the accepted `master.timetable@1.0.0` callable contract, including
 staff/class slots and positive availability.
 
@@ -18,7 +19,11 @@ This status means a third-party developer can build and statically verify a KNS 
 
 ## Start here
 
-Read **[KNS-MODULE-DEVELOPER-PACK.md](./KNS-MODULE-DEVELOPER-PACK.md)** completely before changing or generating code.
+Coding agents and developers: read **[AGENTS.md](./AGENTS.md)** first. It lists the rules that
+decide whether the school accepts a module (permission names, storage, image size, versions,
+signing and the handoff), with a checklist to run before handing a package over.
+
+Then read **[KNS-MODULE-DEVELOPER-PACK.md](./KNS-MODULE-DEVELOPER-PACK.md)** completely before changing or generating code.
 
 Then use **[examples/hello-kns](./examples/hello-kns/README.md)** as the executable reference.
 
@@ -61,7 +66,7 @@ If a required KNS contract or capability cannot be proven from the published kit
 
 ## Version boundaries
 
-- Developer Kit distribution: **1.4.0**
+- Developer Kit distribution: **1.5.0**
 - Developer Pack: **1.0.0**
 - KNS Module Package specification: **1.0.0**
 

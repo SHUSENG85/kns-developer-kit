@@ -13,7 +13,7 @@ const json = async (path: string) => JSON.parse(await read(path));
 
 test('public release distinguishes v5 direction from v4.1 technical compatibility', async () => {
   const version = (await json('package.json')).version;
-  assert.equal(version, '1.4.0');
+  assert.equal(version, '1.5.0');
   const kit = await json('kit.json');
   assert.equal(kit.kitVersion, version);
   assert.equal(kit.governingBlueprint, '4.1');

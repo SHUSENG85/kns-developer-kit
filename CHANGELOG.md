@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.0
+
+Clear build rules for coding agents.
+
+- Added `AGENTS.md` (and a `CLAUDE.md` pointer): the rules a package must meet before the school
+  accepts it, as a checklist. Covers permission names, storage, the image, versions, signing,
+  what happens after upload, and the handoff note.
+- Developer Pack §7 now states the standing role rule: every declared `.read` permission reaches
+  every Teacher once the module is enabled, so admin-only permissions must not end in `.read`.
+  A teacher-wide non-read action needs a Core role mapping, requested in the handoff.
+- `kns pack` prints the package size and refuses a package over 256 MiB, the largest file KNS
+  Module Manager accepts.
+
 ## 1.4.0
 
 Authority and contract reconciliation under governing Blueprint v4.1.
