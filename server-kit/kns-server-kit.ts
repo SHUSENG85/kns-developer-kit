@@ -80,3 +80,30 @@ export function resolveCapability(requirement:CapabilityRequirement,provider:Cap
     throw new Error(`Required capability ${requirement.id} ${requirement.versionRange} unavailable`);
   return {id:requirement.id,state,version:compatible&&provider?provider.version:null};
 }
+
+/** One phone reminder (AGENTS.md §5a). `path`, when given, must start with `/<module-id>/`. */
+export type PhoneReminder={userId:string;title:string;body:string;tag:string;path?:string};
+/**
+ * Send phone reminders through KNS Publishing (the same push as KNS's own attendance reminder).
+ * Off until a Platform Admin switches the module on: then it rejects with 403
+ * REMINDERS_NOT_SWITCHED_ON. 200 per module per 24 hours (429 REMINDER_LIMIT). Resolves to how many
+ * of the person's devices received it; 0 devices is normal (notifications not allowed).
+ * Only this one call is public: general service assertions remain internal.
+ */
+export function phoneReminders(options:{identityUrl:string;publishingUrl:string;credential:string}) {
+  let cached:{assertion:string;until:number}|null=null;
+  const assertion=async()=>{
+    if(cached && cached.until>Date.now()) return cached.assertion;
+    const issued=await serviceFetch<{assertion:string;expiresAt:string}>(`${options.identityUrl}/internal/v1/identity/assertions`,{
+      method:'POST',
+      headers:{'content-type':'application/json',authorization:`Bearer ${options.credential}`},
+      body:JSON.stringify({audience:'publishing'})
+    });
+    cached={assertion:issued.assertion,until:Date.parse(issued.expiresAt)-15_000};
+    return issued.assertion;
+  };
+  return async (reminder:PhoneReminder)=>serviceFetch<{devices:number;delivered:number}>(
+    `${options.publishingUrl}/api/v1/publishing/personal-reminders`,
+    {method:'POST',headers:{'content-type':'application/json','x-kns-service-assertion':await assertion()},body:JSON.stringify(reminder)}
+  );
+}

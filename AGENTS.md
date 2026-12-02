@@ -69,6 +69,37 @@ KNS gives out permissions by these rules. Your names decide who gets access.
   - Answer `GET <apiBasePath>/health` with `{"data":{"status":"ok","version":"<version in module.json>"}}`.
   - Developer Pack §8 lists the only environment variables you receive.
 
+## 5a. Phone reminders (push notifications)
+
+A module can send a teacher a phone notification, the same way KNS reminds a class teacher to fill in attendance. KNS offers **no email, SMS or WhatsApp** to modules. **MUST NOT** collect or store phone numbers or email addresses to send messages any other way.
+
+- **It is off until the school switches it on.** A Platform Admin switches your module on in Module Manager ("Phone reminders"). Until then, every send is refused with 403 `REMINDERS_NOT_SWITCHED_ON`. Treat that as "not available" and carry on normally.
+- **Your module decides when.** Run your own timer in the API (for example, every few minutes, sending what is due, such as "07:00 the day before"). Keep your own record of what you sent, so a restart never sends twice.
+- **Who:** the person's Core account id. For staff, read `identityUserId` from `master.staff-directory`. Never copy names or contact details for this.
+- **Call:** use `phoneReminders()` from the server kit:
+
+  ```ts
+  const remind = phoneReminders({ identityUrl: IDENTITY_URL, publishingUrl: PUBLISHING_URL, credential: <ID>_SERVICE_TOKEN });
+  await remind({ userId, title, body, tag, path });
+  ```
+
+  It sends `POST ${PUBLISHING_URL}/api/v1/publishing/personal-reminders` with your module's service identity. Never call it from the browser.
+
+  ```json
+  { "userId": "<core account id>", "title": "Esok: kelas ganti 3A5", "body": "Masa 2, 08:10.", "tag": "mmi-relief-<record>-<date>", "path": "/<module-id>/..." }
+  ```
+
+  | Field | Rule |
+  |---|---|
+  | `title` | Up to 80 characters. |
+  | `body` | Up to 200 characters. |
+  | `tag` | `[a-z0-9-]`, up to 80 characters. The same tag replaces the earlier notification on the phone. KNS always prefixes it with `<module-id>-`. |
+  | `path` | Optional. It must start with `/<module-id>/`; tapping the notification opens it. Plain characters only (`a-z 0-9 / - _ ~`), with no `%` encoding and no `.` or `..` segments. |
+
+  Write `title` and `body` in Bahasa Malaysia or English.
+- **Reply:** `{ "devices": n, "delivered": n }`. `devices` is 0 when the person has not allowed notifications on any device. That is normal, not an error. Your own pages must still show the same information.
+- **Limits:** 200 reminders per module, and 10 to any one person, in any 24 hours. Beyond that you get 429 `REMINDER_LIMIT`; send fewer, never retry in a loop.
+
 ## 6. The screens
 
 - Build the frontend with the KNS UI kit ([ui/](./ui/README.md)): its tokens, components and styles. Do not bring a different design system or colours.

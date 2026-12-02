@@ -4,7 +4,7 @@ Official public developer entrypoint for building independently deployable modul
 
 ## Status
 
-**Developer Kit v1.5.0 — THIRD-PARTY READY**
+**Developer Kit v1.6.0 — THIRD-PARTY READY**
 
 The published module guidance follows the Owner-approved KNS One Master Blueprint v5.2 direction,
 with v4.1 kept for unresolved technical contracts; v4.2 and v4.3 are preserved historical
@@ -66,7 +66,7 @@ If a required KNS contract or capability cannot be proven from the published kit
 
 ## Version boundaries
 
-- Developer Kit distribution: **1.5.0**
+- Developer Kit distribution: **1.6.0**
 - Developer Pack: **1.0.0**
 - KNS Module Package specification: **1.0.0**
 
