@@ -240,6 +240,47 @@
           }
         }
       }
+    },
+    "suggestedAccess": {
+      "uniqueItems": true,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "permission",
+          "label",
+          "audience"
+        ],
+        "properties": {
+          "permission": {
+            "minLength": 1,
+            "maxLength": 100,
+            "type": "string"
+          },
+          "label": {
+            "minLength": 1,
+            "maxLength": 80,
+            "type": "string"
+          },
+          "audience": {
+            "anyOf": [
+              {
+                "const": "TEACHER",
+                "type": "string"
+              },
+              {
+                "const": "SCHOOL_ADMIN",
+                "type": "string"
+              },
+              {
+                "const": "PLATFORM_ADMIN",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
     }
   }
 }

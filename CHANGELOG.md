@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.7.0
+
+"Who can use this?" for modules.
+
+- A Platform Admin now answers, for each action of your module, who may use it: every teacher, School
+  Admins only, or Platform Admins only. KNS cannot switch the module on until every action is answered.
+  No KNS Core change is needed any more.
+- New optional `suggestedAccess` in `module.json`: your suggestion and a plain label for each action. It
+  only fills in the question; the school decides.
+- An action added by an update is held by Platform Admins only until it is answered.
+- `.read` permissions still reach every teacher automatically.
+
 ## 1.6.0
 
 Phone reminders for modules (Owner 2026-12-02).

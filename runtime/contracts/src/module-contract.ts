@@ -57,6 +57,22 @@ export const ModuleV2Schema = Type.Object(
     elevatedAuthorities: Type.Optional(
       Type.Array(ElevatedAuthorityBundleSchema, { uniqueItems: true }),
     ),
+    // Who the developer suggests for each action. Only pre-fills Module Manager; grants nothing.
+    suggestedAccess: Type.Optional(
+      Type.Array(
+        Type.Object(
+          {
+            permission: Text(100),
+            label: Text(80),
+            audience: Type.Union(
+              ['TEACHER', 'SCHOOL_ADMIN', 'PLATFORM_ADMIN'].map((value) => Type.Literal(value)),
+            ),
+          },
+          { additionalProperties: false },
+        ),
+        { uniqueItems: true },
+      ),
+    ),
   },
   { additionalProperties: false },
 );

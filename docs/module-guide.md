@@ -381,6 +381,7 @@ A visible UI button is not authorization.
 Core refuses undeclared module permissions.
 
 Do not change Core role mappings unless the approved design proves a new permission requires it.
+For a `.knsmod` module, never do: the school answers "Who can use this?" in Module Manager.
 
 ---
 

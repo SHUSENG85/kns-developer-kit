@@ -36,13 +36,25 @@ KNS gives out permissions by these rules. Your names decide who gets access.
 | Permission name | Who gets it once the school enables your module |
 |---|---|
 | ends in `.read`, e.g. `mmi-relief.read` | **Every teacher automatically.** School Admins and Platform Admins too. |
-| anything else, e.g. `mmi-relief.forms.review` | Platform Admins, plus the named people a Platform Admin grants it to. No teacher by default. |
+| anything else, e.g. `mmi-relief.forms.review` | Platform Admins, plus whoever the school chooses under "Who can use this?": every teacher, School Admins only, or Platform Admins only. A Platform Admin can also grant it to named people. |
 
 - **MUST NOT** end an admin-only or sensitive permission in `.read`.
   - Example: a permission for viewing everyone's forms must be named something like `mmi-relief.forms.review`, never `mmi-relief.admin.read`. Otherwise every teacher can see everyone's forms.
-- An action every teacher should do (for example "submit my own form") needs a rule inside KNS Core. Your package cannot add one.
-  - Declare the permission, then write in your handoff: "Request: give `<permission>` to every teacher." The school decides.
-  - Until that happens, only people granted the permission can do the action. Design your screens to say so plainly instead of showing errors.
+- **MUST** suggest who should have every action that does not end in `.read`, with `suggestedAccess` inside `module` in `module.json`:
+
+  ```json
+  "suggestedAccess": [
+    { "permission": "mmi-relief.self.use", "label": "Save my own relief form", "audience": "TEACHER" },
+    { "permission": "mmi-relief.forms.review", "label": "See everyone's forms", "audience": "PLATFORM_ADMIN" }
+  ]
+  ```
+
+  - `audience` is `TEACHER` (every teacher, and School Admins), `SCHOOL_ADMIN` (School Admins only) or `PLATFORM_ADMIN` (Platform Admins only). Platform Admins always have every action.
+  - `label` is what the school reads. Say what the person can do, in plain English or Bahasa Malaysia, at most 80 characters.
+  - It is only a suggestion. The school answers in Module Manager and can change the answer at any time, so never assume it in your code.
+  - The school cannot switch your module on until every action is answered. When an update adds an action, only Platform Admins have it until it is answered.
+  - Someone without the permission must see a plain message, not an error.
+- **MUST NOT** put an action every teacher needs behind the same permission as an admin-only action. Give each its own name, so each can be answered separately.
 - **MUST** check the permission in your API for every request. Hiding a button is not security.
 - Use the actor's identity from KNS Core through the Server Kit. **MUST NOT** build a login, store passwords or read KNS's identity tables.
 
@@ -132,8 +144,9 @@ npm run kns -- verify <dir>/kns-<module-id>-<version>.knsmod --trust <key-id>.tr
 | Checks | KNS, on the server | Signature, contents, migrations and permissions are checked against the live platform. The result is "Ready for review" or "Failed checks" with the reasons. |
 | Review | A school administrator given review access | Approve or reject, with notes. Approving installs nothing. |
 | Install | Server operator, after the school asks in Module Manager | The migrations run, the API starts and the module is registered. |
-| Enable | A school administrator given enable access | The module appears for users and its `.read` permissions reach every teacher. |
-| Grants | Platform Admin, on a person's staff account page | Gives your other permissions to named people. |
+| Who can use this? | A school administrator given enable access | They answer who gets each action. Your suggestions are filled in for them to check. |
+| Enable | The same person | The module appears for users, its `.read` permissions reach every teacher, and the answers apply. |
+| Grants | Platform Admin, on a person's staff account page | Gives your other permissions to extra named people. |
 
 **MUST NOT** tell the school to run commands, edit files or grant permissions in any other way. Put every request in the handoff.
 
@@ -156,6 +169,7 @@ All must be **yes**:
 - [ ] The school approved the design.
 - [ ] The version is new, and `kns verify` printed `PACKAGE_VERIFIED`.
 - [ ] No permission that only some people should hold ends in `.read`.
+- [ ] `suggestedAccess` has a plain label and a suggestion for every other permission.
 - [ ] Every record survives a restart: it lives in your PostgreSQL schema, created by migrations.
 - [ ] The API checks permissions on every request and uses the KNS identity, not its own login.
 - [ ] The image holds only the pinned base image and your one bundled file. The size is reasonable.
