@@ -324,7 +324,16 @@ export function validatePackage(bytes: Buffer, options: ValidationOptions): Vali
   done('identity', identity);
 
   // 11. Permissions
-  done('permissions', permissionProblems(mod.id, mod.permissions));
+  const suggested = (mod.suggestedAccess ?? []).map((s) => s.permission);
+  done('permissions', [
+    ...permissionProblems(mod.id, mod.permissions),
+    ...suggested
+      .filter((p) => !mod.permissions.includes(p))
+      .map((p) => `suggestedAccess names a permission the module does not declare: ${p}`),
+    ...suggested
+      .filter((p, i) => suggested.indexOf(p) !== i)
+      .map((p) => `suggestedAccess names a permission twice: ${p}`),
+  ]);
 
   // 13. Artifacts
   const artifacts: string[] = [];

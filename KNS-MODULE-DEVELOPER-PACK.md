@@ -200,13 +200,14 @@ grant those permissions to roles or users.
 
 **One standing role rule applies when the school enables a module:** every declared permission
 ending in `.read` is given to every Teacher, and therefore to School Admins and Platform Admins too.
-Every other declared permission is held by Platform Admins, and by other people only through an
-explicit per-person grant. So:
+Every other declared permission is held by Platform Admins, by the role the school chooses under
+"Who can use this?" in Module Manager, and by people given an explicit per-person grant. The module
+cannot be switched on until each of these permissions has an answer. So:
 
 - never end an admin-only or sensitive permission in `.read`; name it, for example,
   `<module-id>.forms.review`;
-- a non-read action that every Teacher should perform needs a Core role mapping, which a package
-  cannot add. Request it in the handoff as an Owner decision.
+- suggest who should have each non-read action with `suggestedAccess` in `module.json`. It only fills
+  in the question; it grants nothing.
 
 The public `AGENTS.md` gives these rules as a checklist for coding agents.
 

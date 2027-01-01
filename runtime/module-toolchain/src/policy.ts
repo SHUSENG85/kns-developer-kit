@@ -16,6 +16,21 @@ export const RESERVED_MODULE_IDS = new Set([
   'staf',
   'server',
   'health',
+  // Built-in KNS modules, and the names their permissions start with. A package with such an id
+  // could pass off a built-in permission as its own.
+  'academic',
+  'activity',
+  'ai',
+  'attendance',
+  'exam',
+  'master',
+  'media',
+  'organisation',
+  'publishing',
+  'reference',
+  'school',
+  'storage',
+  'worker',
   // Owned by the legacy system on smkkn.top (gateway design v1): its SPA routes (/admin, /erph,
   // /esys, /staf, /settings, static /assets) and its /api/v1/<segment> API. A package module's
   // /<id>/ and /api/v1/<id> must never shadow them.
